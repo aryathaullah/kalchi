@@ -16,28 +16,70 @@
             @csrf
             @method('PUT')
 
+            {{-- Ringkasan semua error validasi --}}
+            @if ($errors->any())
+                <div class="error-box">
+                    <p>Data belum valid, cek lagi:</p>
+                    <ul>
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+
+            {{-- old('name', $product->name) = pakai isian terakhir kalau validasi gagal,
+                 kalau belum pernah submit pakai data dari database --}}
             <div class="field">
                 <label for="name">Nama Produk</label>
-                <input id="name" type="text" name="name" value="{{ $product->name }}" required>
+                <input id="name" type="text" name="name" value="{{ old('name', $product->name) }}">
+                @error('name')
+                    <p class="error">{{ $message }}</p>
+                @enderror
             </div>
 
             <div class="field">
-                <label for="category">Kategori</label>
-                <input id="category" type="text" name="category" value="{{ $product->category }}" required>
+                <label for="category_id">Kategori</label>
+                {{-- Dropdown dari tabel categories. Yang dikirim = id kategori --}}
+                <select id="category_id" name="category_id">
+                    <option value="">-- Pilih kategori --</option>
+                    @foreach ($categories as $category)
+                        <option value="{{ $category->id }}" @selected(old('category_id', $product->category_id) == $category->id)>
+                            {{ $category->name }}
+                        </option>
+                    @endforeach
+                </select>
+                @error('category_id')
+                    <p class="error">{{ $message }}</p>
+                @enderror
             </div>
 
             <div class="field">
-                <label for="tagline">Tagline</label>
-                <input id="tagline" type="text" name="tagline" value="{{ $product->tagline }}">
+                <label for="price">Harga (Rp)</label>
+                <input id="price" type="text" name="price" value="{{ old('price', $product->price) }}">
+                @error('price')
+                    <p class="error">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div class="field">
+                <label for="tagline">Tagline (opsional)</label>
+                <input id="tagline" type="text" name="tagline" value="{{ old('tagline', $product->tagline) }}">
+                @error('tagline')
+                    <p class="error">{{ $message }}</p>
+                @enderror
             </div>
 
             <div class="field">
                 <label for="description">Deskripsi</label>
-                <textarea id="description" name="description" rows="4" required>{{ $product->description }}</textarea>
+                <textarea id="description" name="description" rows="4">{{ old('description', $product->description) }}</textarea>
+                @error('description')
+                    <p class="error">{{ $message }}</p>
+                @enderror
             </div>
 
             <div class="field">
-                <label for="image">Gambar</label>
+                <label for="image">Gambar (opsional)</label>
 
                 {{-- Tampilkan gambar yang sekarang --}}
                 @if ($product->image)

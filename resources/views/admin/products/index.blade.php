@@ -17,6 +17,16 @@
         @endif
 
         <div class="admin-bar">
+            {{-- Form search: method GET → kata kunci masuk ke URL (?search=...) --}}
+            <form class="search-form" action="{{ route('admin.products.index') }}" method="GET">
+                <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari nama produk...">
+                <button class="pill" type="submit">Cari</button>
+
+                @if (request('search'))
+                    <a class="pill" href="{{ route('admin.products.index') }}">Reset</a>
+                @endif
+            </form>
+
             <a class="pill shop" href="{{ route('admin.products.create') }}">+ Tambah Produk</a>
         </div>
 
@@ -28,6 +38,7 @@
                         <th>Gambar</th>
                         <th>Nama</th>
                         <th>Kategori</th>
+                        <th>Harga</th>
                         <th>Tagline</th>
                         <th>Aksi</th>
                     </tr>
@@ -35,7 +46,8 @@
                 <tbody>
                     @forelse ($products as $product)
                         <tr>
-                            <td>{{ $loop->iteration }}</td>
+                            {{-- firstItem() = nomor urut pertama di halaman ini (halaman 2 mulai dari 6) --}}
+                            <td>{{ $products->firstItem() + $loop->index }}</td>
                             <td>
                                 @if ($product->image)
                                     {{-- asset('storage/...') = public/storage (hasil storage:link) --}}
@@ -45,7 +57,9 @@
                                 @endif
                             </td>
                             <td>{{ $product->name }}</td>
-                            <td>{{ $product->category }}</td>
+                            {{-- $product->category = relasi belongsTo, ambil kolom name dari tabel categories --}}
+                            <td>{{ $product->category->name ?? '-' }}</td>
+                            <td class="nowrap">Rp {{ number_format($product->price, 0, ',', '.') }}</td>
                             <td>{{ $product->tagline }}</td>
                             <td>
                                 <div class="actions">
@@ -63,11 +77,22 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6">Belum ada produk.</td>
+                            <td colspan="7">
+                                @if (request('search'))
+                                    Produk "{{ request('search') }}" tidak ditemukan.
+                                @else
+                                    Belum ada produk.
+                                @endif
+                            </td>
                         </tr>
                     @endforelse
                 </tbody>
             </table>
+        </div>
+
+        {{-- Tombol halaman: ‹ 1 2 3 › --}}
+        <div class="pagination-wrap">
+            {{ $products->links() }}
         </div>
     </section>
 

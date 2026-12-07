@@ -30,7 +30,7 @@
                     </div>
 
                     <div class="meta">
-                        <span>{{ sprintf('%02d', $loop->iteration) }} / {{ strtoupper($product->category) }}</span>
+                        <span>{{ sprintf('%02d', $loop->iteration) }} / {{ strtoupper($product->category->name ?? '') }}</span>
                         <span aria-hidden="true">♡</span>
                     </div>
 

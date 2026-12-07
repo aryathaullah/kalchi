@@ -668,7 +668,8 @@ button.pill {
 }
 
 .field input,
-.field textarea {
+.field textarea,
+.field select {
     width: 100%;
     padding: 10px 12px;
     background: #fff;
@@ -680,7 +681,8 @@ button.pill {
 }
 
 .field input:focus,
-.field textarea:focus {
+.field textarea:focus,
+.field select:focus {
     outline: 3px solid var(--red2);
     outline-offset: 2px;
 }
@@ -709,7 +711,9 @@ button.pill {
 
 .admin-bar {
     display: flex;
-    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: space-between;
     max-width: 900px;
     margin: 0 auto 16px;
 }
@@ -762,4 +766,108 @@ button.pill {
 
 .field small {
     font-size: 12px;
+}
+
+/* Ringkasan error validasi ($errors->any()) */
+.error-box {
+    padding: 12px 14px;
+    color: var(--red2);
+    border: 2px dashed var(--red2);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.error-box p {
+    margin: 0 0 6px;
+}
+
+.error-box ul {
+    margin: 0;
+    padding-left: 18px;
+}
+
+/* Harga tidak terpotong jadi 2 baris */
+.nowrap {
+    white-space: nowrap;
+}
+
+/* ===== Search produk ===== */
+.search-form {
+    display: flex;
+    gap: 8px;
+}
+
+.search-form input {
+    width: 240px;
+    padding: 8px 12px;
+    background: #fff;
+    color: var(--red);
+    border: 2px solid var(--red);
+    border-radius: 0;
+    font: inherit;
+    font-size: 14px;
+}
+
+.search-form input:focus {
+    outline: 3px solid var(--red2);
+    outline-offset: 2px;
+}
+
+/* ===== Pagination (class dari template Bootstrap 5 Laravel) ===== */
+.pagination-wrap {
+    max-width: 900px;
+    margin: 20px auto 0;
+    color: var(--ink);
+    font-size: 13px;
+}
+
+.pagination-wrap nav > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Versi HP (hanya Prev/Next) disembunyikan di layar lebar, dan sebaliknya */
+.pagination-wrap .d-sm-none { display: none; }
+
+@media (max-width: 575px) {
+    .pagination-wrap .d-sm-none { display: flex; }
+    .pagination-wrap .d-none { display: none; }
+}
+
+.pagination {
+    display: flex;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.page-link {
+    display: inline-block;
+    min-width: 36px;
+    padding: 6px 10px;
+    text-align: center;
+    color: var(--red);
+    background: var(--card);
+    border: 2px solid var(--red);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+a.page-link:hover {
+    background: var(--cream);
+}
+
+/* Halaman yang sedang dibuka */
+.page-item.active .page-link {
+    background: var(--red);
+    color: var(--cream);
+}
+
+/* Tombol yang tidak bisa diklik (misal ‹ di halaman 1) */
+.page-item.disabled .page-link {
+    opacity: 0.4;
 }
