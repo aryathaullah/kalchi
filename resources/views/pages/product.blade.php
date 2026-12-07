@@ -22,7 +22,9 @@
                 <article class="product-card">
                     <div class="art">
                         
-                        <img class="product-img" src="{{ asset($product->image) }}" alt="{{ $product->name }}">
+                        @if ($product->image)
+                            <img class="product-img" src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}">
+                        @endif
 
                         <span class="note">{{ $product->tagline }}</span>
                     </div>
