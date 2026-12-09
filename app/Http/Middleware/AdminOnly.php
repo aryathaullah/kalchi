@@ -8,10 +8,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 class AdminOnly
 {
-    /**
-     * Hanya user dengan role 'admin' yang boleh lewat.
-     * Dipakai SETELAH middleware 'auth', jadi user pasti sudah login.
-     */
+    
     public function handle(Request $request, Closure $next): Response
     {
         if ($request->user()->role !== 'admin') {

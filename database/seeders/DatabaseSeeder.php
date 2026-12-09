@@ -13,7 +13,7 @@ class DatabaseSeeder extends Seeder{
 
          $this->call([
             UserSeeder::class,
-            CategorySeeder::class, // harus sebelum ProductSeeder (produk butuh category_id)
+            CategorySeeder::class,
             ProductSeeder::class,
             FounderSeeder::class,
             FaqSeeder::class,

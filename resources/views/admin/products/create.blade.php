@@ -11,23 +11,9 @@
             <p class="lead">Isi data produk baru.</p>
         </header>
 
-        {{-- enctype wajib supaya form bisa mengirim file --}}
         <form class="form-card" action="{{ route('admin.products.store') }}" method="POST" enctype="multipart/form-data">
             @csrf
 
-            {{-- Ringkasan semua error validasi --}}
-            @if ($errors->any())
-                <div class="error-box">
-                    <p>Data belum valid, cek lagi:</p>
-                    <ul>
-                        @foreach ($errors->all() as $error)
-                            <li>{{ $error }}</li>
-                        @endforeach
-                    </ul>
-                </div>
-            @endif
-
-            {{-- old('name') = isi sebelumnya tetap muncul kalau validasi gagal --}}
             <div class="field">
                 <label for="name">Nama Produk</label>
                 <input id="name" type="text" name="name" value="{{ old('name') }}">
@@ -38,7 +24,6 @@
 
             <div class="field">
                 <label for="category_id">Kategori</label>
-                {{-- Dropdown dari tabel categories. Yang dikirim = id kategori --}}
                 <select id="category_id" name="category_id">
                     <option value="">-- Pilih kategori --</option>
                     @foreach ($categories as $category)

@@ -9,7 +9,6 @@ class Category extends Model{
         'name',
     ];
 
-    // Relasi One to Many: 1 kategori punya BANYAK produk
     public function products(){
         return $this->hasMany(Product::class);
     }

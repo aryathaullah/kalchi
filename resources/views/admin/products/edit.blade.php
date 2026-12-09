@@ -11,25 +11,10 @@
             <p class="lead">Ubah data produk "{{ $product->name }}".</p>
         </header>
 
-        {{-- Form HTML hanya kenal GET/POST, jadi PUT dikirim lewat @method --}}
         <form class="form-card" action="{{ route('admin.products.update', $product) }}" method="POST" enctype="multipart/form-data">
             @csrf
             @method('PUT')
 
-            {{-- Ringkasan semua error validasi --}}
-            @if ($errors->any())
-                <div class="error-box">
-                    <p>Data belum valid, cek lagi:</p>
-                    <ul>
-                        @foreach ($errors->all() as $error)
-                            <li>{{ $error }}</li>
-                        @endforeach
-                    </ul>
-                </div>
-            @endif
-
-            {{-- old('name', $product->name) = pakai isian terakhir kalau validasi gagal,
-                 kalau belum pernah submit pakai data dari database --}}
             <div class="field">
                 <label for="name">Nama Produk</label>
                 <input id="name" type="text" name="name" value="{{ old('name', $product->name) }}">
@@ -40,7 +25,6 @@
 
             <div class="field">
                 <label for="category_id">Kategori</label>
-                {{-- Dropdown dari tabel categories. Yang dikirim = id kategori --}}
                 <select id="category_id" name="category_id">
                     <option value="">-- Pilih kategori --</option>
                     @foreach ($categories as $category)
@@ -81,7 +65,6 @@
             <div class="field">
                 <label for="image">Gambar (opsional)</label>
 
-                {{-- Tampilkan gambar yang sekarang --}}
                 @if ($product->image)
                     <img class="thumb" src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}">
                 @endif

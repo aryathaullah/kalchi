@@ -10,13 +10,13 @@ class UserSeeder extends Seeder
 {
     public function run(): void
     {
-        // Akun admin
+        // akun admin
         $admin = User::updateOrCreate(
             ['email' => 'admin@kalchi.test'],
             ['name' => 'Admin Kal-Chi', 'password' => Hash::make('kalchi123')]
         );
 
-        // role tidak ada di $fillable, jadi diisi manual di sini (kode yang dipercaya)
+        // role tidak ada di $fillable, jadi diisi manual di sini
         $admin->role = 'admin';
         $admin->save();
     }
